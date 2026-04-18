@@ -1,0 +1,59 @@
+/* --- БАЗОВЫЙ (МОБИЛЬНЫЙ) ВИД --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-color: #f4f4f4;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* В мобильном виде блоки идут один за другим (вертикально) */
+.card {
+    width: 95%; /* Почти вся ширина экрана */
+    margin: 10px auto;
+    background: #fff;
+    border: 2px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box; /* Чтобы padding не раздувал ширину */
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* --- ЗАПРОС №1: ПЛАНШЕТНЫЙ ВИД (от 772px) --- */
+@media screen and (min-width: 772px) {
+    .card {
+        width: 45%; /* Два блока в ряд */
+        display: inline-block; /* Позволяет блокам встать рядом */
+        vertical-align: top;
+        margin: 1%; /* Небольшой отступ между ними */
+    }
+
+    img {
+        max-height: 30vh; /* Изображения не более 30% высоты экрана */
+        width: auto; /* Сохраняем пропорции */
+        margin: 0 auto;
+    }
+}
+
+/* --- ЗАПРОС №2: БОЛЬШОЙ ЭКРАН (от 998px) --- */
+@media screen and (min-width: 998px) {
+    .card {
+        width: 30%; /* Три блока в ряд */
+        /* display: inline-block уже наследуется от предыдущего запроса */
+    }
+}
+
+/* Доп. стили для красоты */
+header, footer {
+    background-color: #222;
+    color: #fff;
+    padding: 20px;
+}
